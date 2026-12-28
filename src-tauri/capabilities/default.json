@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Das Hauptfenster darf nur Ereignisse empfangen, alles andere läuft über eigene Befehle.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

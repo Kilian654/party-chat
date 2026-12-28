@@ -1,0 +1,77 @@
+:root {
+  --bg: #e6ecee;
+  --surface: #fafcfc;
+  --raised: #ffffff;
+  --line: #cfd9dc;
+  --ink: #12252c;
+  --muted: #566870;
+  --accent: #00667c;
+  --accent-ink: #ffffff;
+  --accent-soft: #d5e8ec;
+  --signal: #b94a0c;
+  --signal-ink: #ffffff;
+  --good: #1c7a45;
+  --bad: #b3261e;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a20;
+  --surface: #16262d;
+  --raised: #1d3038;
+  --line: #2e444d;
+  --ink: #e2ecef;
+  --muted: #9bafb7;
+  --accent: #62c6d8;
+  --accent-ink: #08222a;
+  --accent-soft: #1f414b;
+  --signal: #f39a58;
+  --signal-ink: #2a1203;
+  --good: #6fcf97;
+  --bad: #ff8f85;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  overflow: hidden;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+h2 { font-size: 17px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: 7px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.danger { color: var(--bad); border-color: var(--bad); }
+button.plain { border-color: transparent; background: none; }
+button.plain:hover:not(:disabled) { background: var(--accent-soft); border-color: transparent; }
+input:not([type="checkbox"]), select, textarea {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 10px;
+  min-width: 0;
+}
+input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; flex: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+.empty { margin: auto; max-width: 44ch; text-align: center; color: var(--muted); padding: 32px; display: grid; gap: 12px; justify-items: center; }
+.error { color: var(--bad); }
+.sel { user-select: text; overflow-wrap: anywhere; }
